@@ -1,2 +1,11 @@
-# dinamic-atr-for-elementor
-Динамические атрибуты woocommerce для Elementor
+📌 Использование
+
+Вставляешь код в functions.php или в отдельный плагин.
+
+В Elementor открываешь виджет (например, Заголовок).
+
+В поле «Текст» → жмёшь «Dynamic Tags» → выбираешь WooCommerce Атрибут.
+
+В настройках тега вводишь pa_brand, pa_size, pa_color и т. д.
+
+Elementor выводит значение этого атрибута для текущего товара.
