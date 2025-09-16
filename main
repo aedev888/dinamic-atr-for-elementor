@@ -1,0 +1,47 @@
+add_action( 'elementor/dynamic_tags/register', function( $dynamic_tags ) {
+
+    class WC_Product_Attribute_Tag extends \Elementor\Core\DynamicTags\Tag {
+
+        public function get_name() {
+            return 'wc-product-attribute';
+        }
+
+        public function get_title() {
+            return __( 'WooCommerce Атрибут', 'textdomain' );
+        }
+
+        public function get_group() {
+            return 'woocommerce';
+        }
+
+        public function get_categories() {
+            return [ \Elementor\Modules\DynamicTags\Module::TEXT_CATEGORY ];
+        }
+
+        protected function register_controls() {
+            $this->add_control(
+                'attribute',
+                [
+                    'label' => __( 'Атрибут', 'textdomain' ),
+                    'type' => \Elementor\Controls_Manager::TEXT,
+                    'placeholder' => 'pa_brand, pa_size, pa_color',
+                ]
+            );
+        }
+
+        public function render() {
+            global $product;
+            if ( ! $product ) return;
+
+            $attribute = $this->get_settings( 'attribute' );
+            if ( ! $attribute ) return;
+
+            $value = $product->get_attribute( $attribute );
+
+            echo esc_html( $value );
+        }
+    }
+
+    $dynamic_tags->register( new WC_Product_Attribute_Tag() );
+
+});
